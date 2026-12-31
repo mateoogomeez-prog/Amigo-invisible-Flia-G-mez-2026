@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flia Gómez · Amigo Invisible 2026</title>
+  <meta name="description" content="Flia Gómez · Amigo Invisible 2026 — Adivinanzas secretas y recuerdos familiares." />
+
+  <!-- Google Fonts con fallbacks seguros si no hay internet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #071713;
+      --bg-card: #0d261f;
+      --bg-card-2: #13352b;
+      --bg-elev: #163d31;
+      --gold: #d9b86c;
+      --gold-light: #f0d797;
+      --gold-dark: #a8863d;
+      --ivory: #f8f5ec;
+      --sage: #9ab0a7;
+      --danger: #e58383;
+      --ok: #6fd3a2;
+      --border: rgba(217, 184, 108, 0.24);
+      --border-strong: rgba(240, 215, 151, 0.52);
+      --shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.72);
+      --radius: 20px;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(217, 184, 108, 0.14), transparent 62%),
+        radial-gradient(ellipse 55% 40% at 8% 35%, rgba(19, 53, 43, 0.78), transparent 68%),
+        radial-gradient(ellipse 55% 45% at 92% 78%, rgba(217, 184, 108, 0.08), transparent 66%),
+        linear-gradient(180deg, #071713 0%, #0a1f19 52%, #06120f 100%);
+      background-attachment: fixed;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* Estrellas sutiles de fondo */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 18%, rgba(240, 215, 151, 0.75), transparent),
+        radial-gradient(1px 1px at 28% 8%, rgba(248, 245, 236, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 64% 14%, rgba(217, 184, 108, 0.7), transparent),
+        radial-gradient(1px 1px at 84% 26%, rgba(248, 245, 236, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 42% 42%, rgba(240, 215, 151, 0.35), transparent),
+        radial-gradient(1px 1px at 76% 58%, rgba(217, 184, 108, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 18% 72%, rgba(248, 245, 236, 0.35), transparent),
+        radial-gradient(1px 1px at 56% 86%, rgba(240, 215, 151, 0.4), transparent);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 220;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Tipografía */
+    .serif { font-family: var(--font-serif); }
+    .gold-text {
+      background: linear-gradient(135deg, #f8e8c1 0%, #d9b86c 50%, #a8863d 84%, #f0d797 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Header */
+    .app-header {
+      position: relative;
+      text-align: center;
+      padding: 22px 0 18px;
+    }
+    .settings-btn {
+      position: absolute;
+      top: 18px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(13, 38, 31, 0.85);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .settings-btn:hover { border-color: var(--gold); background: var(--bg-card-2); }
+    .settings-btn:active { transform: scale(0.95); }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(13, 38, 31, 0.9);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    .mode-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(217, 184, 108, 0.85);
+    }
+    .mode-dot.live { background: var(--ok); box-shadow: 0 0 8px rgba(111, 211, 162, 0.85); }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(217, 184, 108, 0.55));
+    }
+    .eyebrow::after { transform: scaleX(-1); }
+
+    h1.main-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.15rem, 6vw, 3.6rem);
+      line-height: 1.05;
+      margin: 0;
+    }
+    .header-sub {
+      margin: 8px auto 0;
+      max-width: 460px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--sage);
+    }
+
+    /* Cards glass */
+    .card {
+      background: rgba(13, 38, 31, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-ready {
+      background: linear-gradient(155deg, rgba(19, 53, 43, 0.96), rgba(10, 29, 24, 0.97));
+      border: 1px solid rgba(217, 184, 108, 0.5);
+      box-shadow: var(--shadow), 0 0 28px -14px rgba(217, 184, 108, 0.35);
+    }
+    .card-revealed {
+      background: linear-gradient(155deg, rgba(58, 46, 22, 0.78), rgba(13, 38, 31, 0.95));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow), 0 0 28px -14px rgba(240, 215, 151, 0.25);
+    }
+
+    /* Botones */
+    .btn {
+      font-family: var(--font-sans);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 18px;
+      transition: transform 0.14s ease, filter 0.14s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 56%, var(--gold-dark) 100%);
+      color: #071713;
+      box-shadow: 0 10px 24px -10px rgba(217, 184, 108, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-ghost {
+      background: rgba(7, 23, 19, 0.72);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(19, 53, 43, 0.85); }
+    .btn-danger {
+      background: rgba(92, 24, 24, 0.45);
+      color: #f6b3b3;
+      border: 1px solid rgba(229, 131, 131, 0.4);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #2ee578 0%, #1ea955 100%);
+      color: #052110;
+      box-shadow: 0 10px 22px -10px rgba(37, 211, 102, 0.55);
+    }
+    .w-full { width: 100%; }
+
+    /* Inputs */
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .field-help {
+      font-size: 11.5px;
+      color: var(--sage);
+      margin: -2px 0 8px;
+      line-height: 1.4;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      background: #081c16;
+      border: 1px solid rgba(217, 184, 108, 0.28);
+      border-radius: 14px;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 184, 108, 0.14);
+    }
+    .textarea { resize: vertical; min-height: 104px; line-height: 1.5; }
+    .input::placeholder, .textarea::placeholder { color: rgba(154, 176, 167, 0.55); }
+
+    /* Chips / Avatares */
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ivory);
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .avatar-lg { width: 46px; height: 46px; font-size: 20px; }
+
+    /* Barra de estado */
+    .status-bar {
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background: rgba(248, 245, 236, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 184, 108, 0.45);
+      transition: all 0.25s ease;
+    }
+    .dot.on {
+      background: var(--gold);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 10px rgba(217, 184, 108, 0.75);
+    }
+
+    /* Grilla de regalos */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 420px) {
+      .gifts-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 760px) {
+      .gifts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+    .gift-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      padding: 18px;
+      border-radius: 20px;
+      min-height: 174px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+      color: var(--ivory);
+    }
+    .gift-card:active { transform: scale(0.98); }
+    .gift-card.shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 44%;
+      background: linear-gradient(90deg, transparent, rgba(240, 215, 151, 0.12), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      animation: shimmerSweep 5.8s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .gift-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(7, 23, 19, 0.65);
+      color: var(--sage);
+    }
+    .badge-gold {
+      color: var(--gold-light);
+      border-color: rgba(217, 184, 108, 0.48);
+      background: rgba(217, 184, 108, 0.12);
+    }
+    .badge-ok {
+      color: #aaf0cd;
+      border-color: rgba(111, 211, 162, 0.45);
+      background: rgba(111, 211, 162, 0.12);
+    }
+    .gift-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.08;
+      margin: 10px 0 4px;
+    }
+    .gift-cta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Selector de nombres */
+    .name-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (min-width: 560px) {
+      .name-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .name-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #081c16;
+      border: 1px solid rgba(217, 184, 108, 0.24);
+      color: var(--ivory);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 52px;
+      transition: all 0.15s ease;
+    }
+    .name-chip:hover { border-color: rgba(217, 184, 108, 0.58); }
+    .name-chip.active {
+      background: linear-gradient(135deg, rgba(240, 215, 151, 0.22), rgba(217, 184, 108, 0.12));
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px -6px rgba(217, 184, 108, 0.45);
+    }
+
+    .inspo-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .inspo-chip {
+      background: #081c16;
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      border-radius: 999px;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .inspo-chip:hover { border-color: var(--gold); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Código secreto box */
+    .code-box {
+      background: #06130f;
+      border: 1px dashed rgba(217, 184, 108, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--gold-light);
+      word-break: break-all;
+      max-height: 110px;
+      overflow-y: auto;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Navegación fija inferior */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(7, 23, 19, 0) 0%, rgba(7, 23, 19, 0.94) 36%, #06130f 100%);
+    }
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 6px;
+      border-radius: 20px;
+      background: rgba(13, 38, 31, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(217, 184, 108, 0.34);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--sage);
+      border-radius: 14px;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #071713;
+      box-shadow: 0 6px 18px -6px rgba(217, 184, 108, 0.6);
+    }
+
+    /* Tabs */
+    .tab-panel { display: none; animation: fadeUp 0.25s ease; }
+    .tab-panel.active { display: block; }
+    .hidden { display: none !important; }
+
+    /* Recuerdos */
+    .year-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 14px;
+    }
+    .year-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #081c16;
+      color: var(--gold-light);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .year-pill.active {
+      background: var(--gold);
+      color: #071713;
+      border-color: var(--gold-light);
+    }
+    .year-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 12px;
+    }
+    .year-heading h3 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1;
+      margin: 0;
+    }
+    .year-heading span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(217, 184, 108, 0.48), transparent);
+    }
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .photo-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(13, 38, 31, 0.9);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .photo-card:hover { border-color: rgba(217, 184, 108, 0.55); }
+    .photo-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      background: #050f0c;
+    }
+    .photo-meta { padding: 14px; }
+    .polaroid-empty {
+      min-height: 244px;
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px dashed rgba(217, 184, 108, 0.38);
+      background:
+        repeating-linear-gradient(-45deg, rgba(217, 184, 108, 0.025), rgba(217, 184, 108, 0.025) 10px, transparent 10px, transparent 20px),
+        linear-gradient(160deg, #102b23, #091a15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Comparador Antes y Ahora */
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #050f0c;
+    }
+    @media (min-width: 640px) { .ba-stage { height: 350px; } }
+    .ba-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 50%;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--gold-light);
+      box-shadow: 0 0 12px rgba(217, 184, 108, 0.85);
+      pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #071713;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 10, 8, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 18px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #123128 0%, #091c16 100%);
+      border: 1px solid rgba(217, 184, 108, 0.42);
+      border-radius: 26px 26px 0 0;
+      padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+      position: relative;
+      box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.72);
+      animation: fadeUp 0.24s ease;
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 26px; padding: 26px; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(7, 23, 19, 0.85);
+      color: var(--gold-light);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Carta digital dentro del modal de adivinanza */
+    .riddle-paper {
+      margin-top: 16px;
+      padding: 22px 18px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(240, 215, 151, 0.12), transparent 65%),
+        linear-gradient(180deg, #173d31 0%, #0a1f19 100%);
+      border: 1px solid rgba(217, 184, 108, 0.4);
+      text-align: center;
+    }
+    .riddle-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 4.8vw, 1.85rem);
+      line-height: 1.32;
+      color: var(--gold-light);
+      margin: 4px 0;
+    }
+    .guess-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .guess-btn {
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 184, 108, 0.45);
+      background: #081c16;
+      color: var(--ivory);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .guess-btn:hover { background: var(--gold); color: #071713; border-color: var(--gold-light); }
+    .guess-btn.wrong {
+      opacity: 0.45;
+      text-decoration: line-through;
+      border-color: rgba(229, 131, 131, 0.4);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Toasts */
+    #toastBox {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 420px);
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      background: rgba(13, 38, 31, 0.96);
+      border: 1px solid rgba(217, 184, 108, 0.48);
+      color: var(--gold-light);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      animation: fadeUp 0.2s ease;
+    }
+    .toast.ok { border-color: rgba(111, 211, 162, 0.55); color: #b7f5d5; }
+    .toast.err { border-color: rgba(229, 131, 131, 0.55); color: #f8baba; }
+
+    /* Modo Cine */
+    .cinema {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #030a08;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .cinema-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cinema-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .ken-burns { animation: kenBurns var(--kb-dur, 6s) ease-out forwards; }
+    .cinema-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, transparent 25%, transparent 62%, rgba(0,0,0,0.88) 100%);
+      pointer-events: none;
+    }
+
+    /* Accordion */
+    details.acc {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(7, 23, 19, 0.58);
+      padding: 12px 14px;
+    }
+    details.acc summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--gold-light);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc[open] summary { margin-bottom: 10px; }
+
+    /* Animaciones */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .shake { animation: shake 0.38s ease; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      70% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in { animation: popIn 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes kenBurns {
+      from { transform: scale(1) translate3d(0,0,0); }
+      to { transform: scale(1.1) translate3d(-1.2%, -1%, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div id="toastBox" aria-live="polite"></div>
+
+  <div class="container">
+    <!-- ENCABEZADO -->
+    <header class="app-header">
+      <button id="openSettingsBtn" class="settings-btn" type="button" title="Ajustes y Organizador" aria-label="Ajustes y Organizador">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <div class="mode-pill">
+        <span id="modeDot" class="mode-dot"></span>
+        <span id="modeLabel">Modo Link / WhatsApp · Sin servidores</span>
+      </div>
+
+      <div class="eyebrow">Flia Gómez</div>
+      <h1 class="main-title gold-text">Amigo Invisible 2026</h1>
+      <p id="headerSub" class="header-sub">Elegí tu nombre, leé la adivinanza y descubrí quién te hizo el regalo.</p>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 1: REGALOS                                    -->
+    <!-- ===================================================== -->
+    <main id="tab-regalos" class="tab-panel active">
+      <section class="card status-bar">
+        <div style="flex:1; min-width: 190px;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+            <span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600;">Estado</span>
+            <span id="regalosCounter" class="serif" style="font-size:22px; color:var(--ivory);">0 / 6 regalos listos</span>
+          </div>
+          <div class="progress-track"><div id="regalosBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div id="regalosDots" class="dots" aria-label="Progreso"></div>
+      </section>
+
+      <section id="giftsGrid" class="gifts-grid"></section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 2: CARGAR                                     -->
+    <!-- ===================================================== -->
+    <main id="tab-cargar" class="tab-panel">
+      <section class="card status-bar">
+        <div style="flex:1; min-width: 190px;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+            <span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600;">Carga secreta</span>
+            <span id="cargarCounter" class="serif" style="font-size:22px; color:var(--ivory);">0 / 6 enviados</span>
+          </div>
+          <div class="progress-track"><div id="cargarBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div id="cargarDots" class="dots"></div>
+      </section>
+
+      <section class="card" style="padding:14px 16px; margin-bottom:16px; display:flex; gap:12px; align-items:flex-start;">
+        <div style="width:36px; height:36px; border-radius:12px; background:rgba(217,184,108,0.14); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0;">🔒</div>
+        <div style="font-size:12.5px; color:var(--sage); line-height:1.45;">
+          <strong style="color:var(--ivory);">Nadie va a ver lo que escribís hasta el momento de abrir los regalos.</strong><br />
+          La adivinanza tiene que ser sobre <strong style="color:var(--gold-light);">VOS</strong> (quien regala), para que el que recibe adivine quién fuiste.
+        </div>
+      </section>
+
+      <!-- Formulario -->
+      <section id="cargarFormCard" class="card" style="padding:20px; display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <label class="field-label" style="margin:0;">1. ¿Quién sos?</label>
+            <span id="editingBadge" class="badge badge-gold hidden">Editando</span>
+          </div>
+          <div id="giverGrid" class="name-grid"></div>
+        </div>
+
+        <div id="formStepsWrap" style="display:flex; flex-direction:column; gap:18px; opacity:0.45; pointer-events:none; transition:opacity 0.2s;">
+          <div>
+            <label class="field-label">2. ¿A quién le hacés el regalo?</label>
+            <div id="recipientGrid" class="name-grid"></div>
+            <div id="collisionWarn" class="hidden" style="margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(168,134,61,0.16); border:1px solid rgba(240,215,151,0.4); font-size:12px; color:var(--gold-light);">
+              Ojo: ya hay una pista cargada para esa persona en este dispositivo. Revisá si no te confundiste.
+            </div>
+          </div>
+
+          <div>
+            <label for="riddleInput" class="field-label">3. Escribí una adivinanza sobre VOS</label>
+            <p class="field-help">Para que <strong id="recTargetName" style="color:var(--gold-light);">tu amigo invisible</strong> descubra que el regalo es tuyo.</p>
+            <div class="inspo-wrap">
+              <button type="button" class="inspo-chip" data-chip="Me encanta el mate a la mañana y siempre ">Mate y costumbre</button>
+              <button type="button" class="inspo-chip" data-chip="Acordate de aquel viaje donde yo ">Un viaje juntos</button>
+              <button type="button" class="inspo-chip" data-chip="Mi frase clásica que siempre digo es: ">Frase típica</button>
+              <button type="button" class="inspo-chip" data-chip="Si hay algo que nunca me falta en la mesa es ">Comida favorita</button>
+            </div>
+            <textarea id="riddleInput" class="textarea" placeholder="Ej.: Me encanta el mate a la mañana y siempre manejo en la ruta..."></textarea>
+          </div>
+
+          <div>
+            <label for="extraHintInput" class="field-label">4. Pista extra <span style="font-weight:400; color:var(--sage);">(opcional)</span></label>
+            <input id="extraHintInput" class="input" type="text" placeholder="Por si les cuesta y necesitan un empujoncito..." />
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="packageInput" class="field-label">5. Número o código del paquete <span style="font-weight:400; color:var(--sage);">(opcional)</span></label>
+              <input id="packageInput" class="input" type="text" maxlength="16" placeholder="Ej.: #4 o Estrella" />
+              <p class="field-help" style="margin-top:4px;">Para no escribir nombres a mano en el papel.</p>
+            </div>
+            <div>
+              <label for="pinInput" class="field-label">6. PIN de 4 dígitos <span style="font-weight:400; color:var(--sage);">(opcional)</span></label>
+              <input id="pinInput" class="input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:0.25em;" />
+              <p class="field-help" style="margin-top:4px;">Para poder editar tu carga más adelante.</p>
+            </div>
+          </div>
+
+          <button id="saveRiddleBtn" type="button" class="btn btn-gold w-full" disabled>
+            Guardar en secreto y generar código
+          </button>
+        </div>
+      </section>
+
+      <!-- Confirmación con Código Secreto FG26: -->
+      <section id="savedCard" class="card-revealed hidden" style="padding:24px 20px; border-radius:22px; text-align:center;">
+        <div style="width:52px; height:52px; margin:0 auto 10px; border-radius:999px; background:rgba(217,184,108,0.16); border:1px solid var(--border-strong); display:flex; align-items:center; justify-content:center; font-size:24px;">✨</div>
+        <h2 id="savedTitle" class="serif gold-text" style="font-style:italic; font-size:32px; margin:0 0 6px;">¡Guardado en secreto!</h2>
+        <p style="font-size:13px; color:var(--sage); margin:0 auto 16px; max-width:420px; line-height:1.45;">
+          Mandale este código oculto por WhatsApp a quien organiza el juego. No dice nombres ni se puede leer a simple vista.
+        </p>
+
+        <div id="secretCodeOut" class="code-box"></div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+          <button id="sendCodeWaBtn" type="button" class="btn btn-wa w-full">Enviar mi código por WhatsApp</button>
+          <button id="copyCodeBtn" type="button" class="btn btn-gold w-full">Copiar código secreto</button>
+          <button id="editAgainBtn" type="button" class="btn btn-ghost w-full">Editar mi carga</button>
+        </div>
+      </section>
+
+      <!-- Acceso rápido al Panel Organizador -->
+      <section class="card" style="padding:18px; margin-top:18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <p style="font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 2px;">Organizador</p>
+            <h3 class="serif" style="font-size:24px; margin:0; color:var(--ivory);">Juntar códigos y armar link final</h3>
+            <p style="font-size:12px; color:var(--sage); margin:3px 0 0;">Pegá los códigos <code style="color:var(--gold-light);">FG26:...</code> que mandó la familia por WhatsApp.</p>
+          </div>
+          <button id="openOrganizerBtn" type="button" class="btn btn-gold">Abrir panel</button>
+        </div>
+      </section>
+
+      <!-- Guía rápida para publicar gratis -->
+      <details class="acc" style="margin-top:14px;">
+        <summary>
+          <span>¿Cómo la publico en un link público gratis?</span>
+          <span style="color:var(--gold);">+</span>
+        </summary>
+        <div style="font-size:12.5px; color:var(--sage); line-height:1.55;">
+          <p style="margin:0 0 8px;">Esta página funciona <strong style="color:var(--ivory);">sin Gemini y sin cuentas</strong>. Para darle un link público a tu mamá y al resto de la familia:</p>
+          <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li>Guardá este archivo con el nombre <code style="color:var(--gold-light);">index.html</code>.</li>
+            <li>Entrá a <strong style="color:var(--ivory);">Netlify Drop</strong> (<code style="color:var(--gold-light);">app.netlify.com/drop</code>) y arrastrá el archivo (o subilo a <strong style="color:var(--ivory);">GitHub Pages</strong> / <strong style="color:var(--ivory);">Vercel</strong>).</li>
+            <li>¡Listo! En segundos te da un link público para mandar al grupo de WhatsApp de la familia.</li>
+          </ol>
+        </div>
+      </details>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 3: RECUERDOS (Cápsula Gómez)                  -->
+    <!-- ===================================================== -->
+    <main id="tab-recuerdos" class="tab-panel">
+      <section class="card" style="padding:18px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px;">
+          <div>
+            <p style="font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0;">Cápsula Gómez</p>
+            <h2 class="serif gold-text" style="font-style:italic; font-size:32px; margin:2px 0;">Recuerdos por Año</h2>
+            <p style="font-size:12.5px; color:var(--sage); margin:0; max-width:440px;">Subí fotos desde el celular: leemos el año EXIF automáticamente y se guardan en tu navegador (IndexedDB).</p>
+          </div>
+          <label class="btn btn-gold" style="cursor:pointer;">
+            <span>+ Sumar fotos</span>
+            <input id="multiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <button id="openCinemaBtn" type="button" class="btn btn-ghost w-full" style="justify-content:flex-start; text-align:left; padding:12px 14px;">
+            <span style="font-size:20px;">🎬</span>
+            <span>
+              <strong style="display:block; font-size:13px; color:var(--gold-light);">Modo Cine Familiar</strong>
+              <small style="font-weight:400; color:var(--sage); font-size:11px;">Pantalla completa con Ken Burns</small>
+            </span>
+          </button>
+          <button id="toggleCompareBtn" type="button" class="btn btn-ghost w-full" style="justify-content:flex-start; text-align:left; padding:12px 14px;">
+            <span style="font-size:20px;">↔️</span>
+            <span>
+              <strong style="display:block; font-size:13px; color:var(--gold-light);">Antes y Ahora</strong>
+              <small style="font-weight:400; color:var(--sage); font-size:11px;">Comparador táctil entre dos fotos</small>
+            </span>
+          </button>
+        </div>
+
+        <div id="yearFilters" class="year-filters"></div>
+      </section>
+
+      <!-- Comparador Antes y Ahora -->
+      <section id="comparePanel" class="card hidden" style="padding:18px; margin-top:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <h3 class="serif" style="font-style:italic; font-size:26px; margin:0; color:var(--gold-light);">Antes y Ahora</h3>
+          <button id="closeCompareBtn" type="button" class="btn btn-ghost" style="min-height:34px; padding:4px 12px; font-size:12px;">Ocultar</button>
+        </div>
+        <div id="compareBody"></div>
+      </section>
+
+      <section id="timelineRoot"></section>
+    </main>
+
+    <footer style="margin-top:34px; padding-top:16px; border-top:1px solid rgba(217,184,108,0.16); text-align:center;">
+      <p class="serif" style="font-style:italic; font-size:18px; color:var(--gold-light); margin:0;">Flia Gómez · Diciembre 2026</p>
+      <p style="font-size:11px; color:var(--sage); margin:4px 0 0;">Hecho con cariño para los 6 · Darío, Stella, Clara, Francisco, Cecilia y Mateo</p>
+    </footer>
+  </div>
+
+  <!-- NAVEGACIÓN FIJA INFERIOR -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="regalos">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <span>Regalos</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cargar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Cargar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="recuerdos">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Recuerdos</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Input oculto para reemplazar o cargar una foto puntual -->
+  <input id="singlePhotoInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- ===================================================== -->
+  <!-- MODAL: ADIVINANZA                                     -->
+  <!-- ===================================================== -->
+  <div id="riddleModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" data-close="riddleModal" aria-label="Cerrar">×</button>
+      <div style="text-align:center; padding:0 34px;">
+        <span id="rmPkgBadge" class="badge badge-gold hidden" style="margin-bottom:8px;"></span>
+        <h3 id="rmTitle" class="serif" style="font-style:italic; font-size:32px; margin:0;">Para ...</h3>
+      </div>
+
+      <div class="riddle-paper">
+        <div class="serif" style="font-size:36px; line-height:0.6; color:rgba(217,184,108,0.55);">“</div>
+        <p id="rmRiddleText" class="riddle-quote"></p>
+        <div class="serif" style="font-size:36px; line-height:0.6; color:rgba(217,184,108,0.55); margin-top:8px;">”</div>
+
+        <div id="rmHintWrap" class="hidden" style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(217,184,108,0.2);">
+          <button id="rmShowHintBtn" type="button" class="btn btn-ghost" style="min-height:36px; font-size:12px; padding:6px 14px;">Ver pista extra</button>
+          <p id="rmHintText" class="hidden" style="margin:10px 0 0; font-size:13px; color:var(--ivory); background:rgba(7,23,19,0.75); border:1px solid var(--border); border-radius:12px; padding:10px 12px;"></p>
+        </div>
+      </div>
+
+      <div id="rmGuessArea" style="margin-top:18px; text-align:center;">
+        <p style="font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--sage); font-weight:600; margin:0;">¿Quién te hizo este regalo?</p>
+        <div id="rmGuessBtns" class="guess-row"></div>
+        <p id="rmFeedback" style="min-height:22px; margin:12px 0 0; font-size:13.5px; font-weight:600;"></p>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(217,184,108,0.16);">
+          <button id="rmRevealAskBtn" type="button" style="background:none; border:none; color:var(--sage); font-size:12px; text-decoration:underline; cursor:pointer;">Revelar igual</button>
+          <div id="rmRevealConfirm" class="hidden" style="margin-top:8px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--gold-light);">¿Seguro querés destaparlo?</span>
+            <button id="rmRevealYesBtn" type="button" class="btn btn-gold" style="min-height:32px; padding:4px 12px; font-size:12px;">Sí, revelar</button>
+            <button id="rmRevealNoBtn" type="button" class="btn btn-ghost" style="min-height:32px; padding:4px 10px; font-size:12px;">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rmResultArea" class="hidden pop-in" style="margin-top:18px; text-align:center;">
+        <div style="padding:20px; border-radius:20px; border:1px solid var(--border-strong); background:linear-gradient(145deg, rgba(217,184,108,0.22), rgba(13,38,31,0.92));">
+          <p id="rmResultEyebrow" style="font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-light); font-weight:700; margin:0;">¡Acertaste!</p>
+          <p style="font-size:13.5px; color:var(--ivory); margin:6px 0 2px;">Tu amigo invisible fue</p>
+          <p id="rmResultAuthor" class="serif gold-text" style="font-style:italic; font-size:44px; line-height:1.08; margin:0;">—</p>
+          <p id="rmResultAttempts" style="font-size:12px; color:var(--sage); margin:8px 0 0;"></p>
+        </div>
+        <button id="rmRehideBtn" type="button" style="background:none; border:none; color:var(--sage); font-size:12px; text-decoration:underline; cursor:pointer; margin-top:12px;">Volver a ocultar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: PANEL ORGANIZADOR (Anti-spoiler)               -->
+  <!-- ===================================================== -->
+  <div id="organizerModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" data-close="organizerModal" aria-label="Cerrar">×</button>
+      <p style="font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0;">Panel Organizador</p>
+      <h3 class="serif" style="font-style:italic; font-size:30px; margin:2px 0 6px;">Juntar códigos y armar link</h3>
+      <p style="font-size:12.5px; color:var(--sage); margin:0 0 14px; line-height:1.45;">
+        Pegá uno o varios mensajes enteros de WhatsApp: detectamos automáticamente todos los códigos <code style="color:var(--gold-light);">FG26:...</code> sin mostrarte quién le tocó a quién.
+      </p>
+
+      <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--gold-light); margin-bottom:10px; cursor:pointer;">
+        <input id="hideNamesToggle" type="checkbox" style="accent-color:#d9b86c; width:16px; height:16px;" />
+        <span>Ocultar nombres al importar (máximo misterio)</span>
+      </label>
+
+      <textarea id="pasteCodesInput" class="textarea" rows="4" placeholder="Pegá acá los mensajes o códigos FG26:..."></textarea>
+      <button id="importCodesBtn" type="button" class="btn btn-gold w-full" style="margin-top:10px;">Importar códigos</button>
+      <p id="importStatusMsg" style="font-size:12.5px; color:var(--ok); margin:10px 0 0; min-height:18px; text-align:center;"></p>
+
+      <!-- Estado anti-spoiler -->
+      <div id="orgSendersWrap" style="margin-top:14px; padding:12px; border-radius:14px; background:rgba(7,23,19,0.65); border:1px solid var(--border);">
+        <p style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--gold); font-weight:600; margin:0 0 8px;">Quién ya mandó su pista</p>
+        <div id="orgSendersList" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+
+      <!-- Generar link final -->
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(217,184,108,0.18);">
+        <button id="generateLinkBtn" type="button" class="btn btn-gold w-full">Generar link final para abrir regalos</button>
+        <div id="finalLinkWrap" class="hidden" style="margin-top:12px;">
+          <div id="finalLinkOut" class="code-box" style="max-height:76px;"></div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+            <button id="shareFinalWaBtn" type="button" class="btn btn-wa w-full">Compartir link final por WhatsApp</button>
+            <button id="copyFinalLinkBtn" type="button" class="btn btn-ghost w-full">Copiar link final</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: VERIFICAR PIN                                  -->
+  <!-- ===================================================== -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal-sheet" style="max-width:380px; text-align:center;">
+      <button type="button" class="modal-close" data-close="pinModal" aria-label="Cerrar">×</button>
+      <h3 id="pinModalTitle" class="serif" style="font-style:italic; font-size:28px; margin:0 0 6px;">Carga protegida</h3>
+      <p style="font-size:12.5px; color:var(--sage); margin:0 0 14px;">Ingresá tu PIN de 4 dígitos para ver o editar tu carga.</p>
+      <input id="pinVerifyInput" class="input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center; font-size:20px; letter-spacing:0.4em;" />
+      <p id="pinVerifyErr" style="font-size:12px; color:var(--danger); min-height:18px; margin:8px 0;"></p>
+      <button id="pinVerifyBtn" type="button" class="btn btn-gold w-full">Entrar</button>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: AJUSTES / FIREBASE OPCIONAL                    -->
+  <!-- ===================================================== -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" data-close="settingsModal" aria-label="Cerrar">×</button>
+      <p style="font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0;">Ajustes</p>
+      <h3 class="serif" style="font-style:italic; font-size:30px; margin:2px 0 14px;">Configuración y pruebas</h3>
+
+      <details class="acc" style="margin-bottom:12px;">
+        <summary>
+          <span>Sincronización en vivo en tiempo real (Opcional)</span>
+          <span style="color:var(--gold);">+</span>
+        </summary>
+        <p style="font-size:12px; color:var(--sage); line-height:1.45; margin:0 0 8px;">
+          Por defecto la app usa <strong style="color:var(--ivory);">Modo Link / WhatsApp</strong>. Si querés sincronizar en vivo entre los 6 celulares, pegá acá el JSON de configuración de un proyecto gratuito de Firebase Firestore.
+        </p>
+        <textarea id="firebaseCfgInput" class="textarea" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button id="saveFirebaseBtn" type="button" class="btn btn-gold" style="flex:1;">Guardar y conectar</button>
+          <button id="clearFirebaseBtn" type="button" class="btn btn-ghost">Usar Modo Link</button>
+        </div>
+      </details>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="settingsOpenOrgBtn" type="button" class="btn btn-ghost w-full">Abrir Panel Organizador (códigos)</button>
+        <button id="loadDemoBtn" type="button" class="btn btn-ghost w-full">Cargar ejemplo de prueba (6 pistas)</button>
+        <button id="resetRevealsBtn" type="button" class="btn btn-ghost w-full">Reiniciar solo revelaciones</button>
+        <button id="wipeAllAskBtn" type="button" class="btn btn-danger w-full">Borrar todos los datos</button>
+        <div id="wipeAllConfirm" class="hidden" style="padding:12px; border-radius:14px; background:rgba(92,24,24,0.38); border:1px solid rgba(229,131,131,0.45); text-align:center;">
+          <p style="font-size:12.5px; color:#f9c4c4; margin:0 0 8px;">¿Seguro? Se borran las adivinanzas guardadas en este navegador.</p>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <button id="wipeAllYesBtn" type="button" class="btn btn-danger" style="min-height:36px; padding:6px 14px; font-size:12px;">Sí, borrar</button>
+            <button id="wipeAllNoBtn" type="button" class="btn btn-ghost" style="min-height:36px; padding:6px 14px; font-size:12px;">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: LIGHTBOX / EDITOR DE RECUERDO                  -->
+  <!-- ===================================================== -->
+  <div id="photoModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" data-close="photoModal" aria-label="Cerrar">×</button>
+      <div style="border-radius:16px; overflow:hidden; background:#050f0c; border:1px solid var(--border); margin-bottom:14px; display:flex; align-items:center; justify-content:center; min-height:170px; max-height:42vh;">
+        <img id="pmImg" src="" alt="Recuerdo" class="hidden" style="width:100%; max-height:42vh; object-fit:contain;" />
+        <div id="pmEmpty" style="padding:28px; text-align:center;">
+          <p id="pmEmptyYear" class="serif gold-text" style="font-style:italic; font-size:46px; margin:0;"></p>
+          <p style="font-size:12px; color:var(--sage); margin:6px 0 0;">Subí esta foto desde tu celular</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="pmYear" class="field-label">Año</label>
+          <input id="pmYear" class="input" type="number" min="1980" max="2030" />
+        </div>
+        <div>
+          <label for="pmTitle" class="field-label">Título</label>
+          <input id="pmTitle" class="input" type="text" />
+        </div>
+      </div>
+      <label for="pmCaption" class="field-label">Nota / recuerdo</label>
+      <textarea id="pmCaption" class="textarea" rows="2" style="min-height:68px;"></textarea>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:14px;">
+        <div style="display:flex; gap:8px;">
+          <button id="pmUploadBtn" type="button" class="btn btn-ghost" style="min-height:40px; padding:6px 12px; font-size:12px;">Subir / cambiar foto</button>
+          <button id="pmDeleteBtn" type="button" class="btn btn-danger" style="min-height:40px; padding:6px 12px; font-size:12px;">Eliminar</button>
+        </div>
+        <button id="pmSaveBtn" type="button" class="btn btn-gold" style="min-height:40px; padding:6px 16px; font-size:12.5px;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODO CINE FAMILIAR                                    -->
+  <!-- ===================================================== -->
+  <div id="cinemaModal" class="cinema hidden">
+    <div id="cinemaStage" class="cinema-stage">
+      <img id="cinemaImg" src="" alt="Modo cine" />
+      <div class="cinema-overlay"></div>
+    </div>
+    <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:18px 20px;">
+      <div>
+        <p style="font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold); font-weight:700; margin:0;">Cápsula Gómez · Modo Cine</p>
+        <p id="cinemaCount" style="font-size:12px; color:rgba(248,245,236,0.75); margin:2px 0 0;">1 / 1</p>
+      </div>
+      <button id="cinemaCloseBtn" type="button" class="modal-close" style="position:static;" aria-label="Cerrar modo cine">×</button>
+    </div>
+    <div style="position:relative; z-index:2; padding:22px 20px calc(22px + env(safe-area-inset-bottom));">
+      <p id="cinemaYear" class="serif" style="font-style:italic; font-size:38px; color:var(--gold); line-height:1; margin:0;"></p>
+      <p id="cinemaTitle" style="font-size:18px; color:var(--ivory); font-weight:600; margin:4px 0 2px;"></p>
+      <p id="cinemaCaption" style="font-size:12.5px; color:rgba(248,245,236,0.78); margin:0 0 14px;"></p>
+      <div class="progress-track" style="margin:0 0 14px;"><div id="cinemaBar" class="progress-fill" style="width:0%"></div></div>
+      <div style="display:flex; justify-content:center; align-items:center; gap:12px;">
+        <button id="cinemaPrevBtn" type="button" class="btn btn-ghost" style="width:46px; padding:0; border-radius:999px; font-size:20px;">‹</button>
+        <button id="cinemaPlayBtn" type="button" class="btn btn-gold" style="min-width:128px; border-radius:999px;">Pausar</button>
+        <button id="cinemaNextBtn" type="button" class="btn btn-ghost" style="width:46px; padding:0; border-radius:999px; font-size:20px;">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Si querés usar Firebase Firestore en vivo por defecto, pegá acá tu configuración.
+    // Si lo dejás en null, la app funciona 100% en Modo Link / WhatsApp (sin servidores ni cuentas).
+    const FIREBASE_CONFIG = null;
+
+    const PARTICIPANTS = [
+      { name: "Darío",     color: "#2b5b6c" },
+      { name: "Stella",    color: "#6b475d" },
+      { name: "Clara",     color: "#7a5b32" },
+      { name: "Francisco", color: "#2f5f47" },
+      { name: "Cecilia",   color: "#5f4978" },
+      { name: "Mateo",     color: "#385278" }
+    ];
+    const NAMES = PARTICIPANTS.map((p) => p.name);
+
+    const LS_ENTRIES = "fg26_entries_v1";
+    const LS_FB_CFG = "fg26_fb_cfg_v1";
+    const IDB_NAME = "fg26_recuerdos_db";
+    const IDB_STORE = "photos";
+
+    const DEFAULT_MEMORIES = [
+      { id: "m2015", year: 2015, confirmed: false, title: "Vacaciones en la playa", caption: "Los seis frente al mar en verano.", imageData: "" },
+      { id: "m2016", year: 2016, confirmed: false, title: "Reunión en casa", caption: "Tarde compartida todos juntos.", imageData: "" },
+      { id: "m2018", year: 2018, confirmed: false, title: "Playa en familia", caption: "Un clásico de la costa.", imageData: "" },
+      { id: "m2019a", year: 2019, confirmed: true, title: "Aeropuerto Ezeiza", caption: "Despedida inolvidable con toda la banda.", imageData: "" },
+      { id: "m2019b", year: 2019, confirmed: true, title: "Basílica de noche", caption: "Foto elegante de los seis juntos.", imageData: "" },
+      { id: "m2021", year: 2021, confirmed: false, title: "Otro verano en la playa", caption: "Sol, mar y risas.", imageData: "" },
+      { id: "m2026", year: 2026, confirmed: false, title: "Encuentro familiar", caption: "La foto más reciente de los seis.", imageData: "" }
+    ];
+
+    const WRONG_MSGS = [
+      "¡Casi! Probá otra vez",
+      "Mmm, no fue por ahí",
+      "Frío, frío… ¡a pensar un poquito más!",
+      "Nop, esa no era. ¡Tirá otro nombre!"
+    ];
+
+    // Estado
+    const state = {
+      entries: {},      // keyed by giver slug
+      photos: [],
+      selectedYear: "Todas",
+      compareOpen: false,
+      cmpLeft: null,
+      cmpRight: null,
+      formGiver: null,
+      formRecipient: null,
+      pendingPinGiver: null,
+      lastSavedGiver: null,
+      activeRecipient: null,
+      targetPhotoId: null,
+      editingPhotoId: null,
+      cinemaList: [],
+      cinemaIdx: 0,
+      cinemaPlaying: true,
+      cinemaTimer: null,
+      fbActive: false,
+      fbDb: null
+    };
+
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+    const slug = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const getParticipant = (name) => PARTICIPANTS.find((p) => slug(p.name) === slug(name)) || { name, color: "#2f5f47" };
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function toast(msg, kind = "gold") {
+      const el = document.createElement("div");
+      el.className = `toast ${kind === "ok" ? "ok" : kind === "err" ? "err" : ""}`;
+      el.textContent = msg;
+      $("toastBox").appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function avatarHtml(name, large = false) {
+      const p = getParticipant(name);
+      return `<span class="avatar ${large ? "avatar-lg" : ""}" style="background:${p.color};">${esc(name.charAt(0).toUpperCase())}</span>`;
+    }
+
+    // Codificación UTF-8 segura a Base64 (soporta tildes, eñes y emojis)
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+
+    function decodePayload(b64url) {
+      const clean = String(b64url || "").replace(/[\s\r\n]+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+      const padded = clean + "=".repeat((4 - (clean.length % 4)) % 4);
+      const bin = atob(padded);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    }
+
+    function makeSecretCode(entry) {
+      const compact = {
+        g: entry.giver,
+        r: entry.recipient,
+        q: entry.riddle,
+        h: entry.extraHint || "",
+        p: entry.packageCode || "",
+        k: entry.pin || "",
+        t: entry.updatedAt || Date.now()
+      };
+      return "FG26:" + encodePayload(compact);
+    }
+
+    function parseSecretCode(raw) {
+      const body = raw.replace(/^FG26:/i, "").replace(/[\s\r\n]+/g, "");
+      const obj = decodePayload(body);
+      if (!obj || !obj.g || !obj.r || !obj.q) throw new Error("Código inválido");
+      if (!NAMES.includes(obj.g) || !NAMES.includes(obj.r) || obj.g === obj.r) throw new Error("Nombres inválidos");
+      return {
+        giver: obj.g,
+        recipient: obj.r,
+        riddle: String(obj.q),
+        extraHint: String(obj.h || ""),
+        packageCode: String(obj.p || ""),
+        pin: String(obj.k || ""),
+        revealed: false,
+        attempts: 0,
+        wrongGuesses: [],
+        updatedAt: obj.t || Date.now()
+      };
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+      return ok;
+    }
+
+    // Persistencia localStorage
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(LS_ENTRIES);
+        state.entries = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        state.entries = {};
+      }
+    }
+
+    function saveEntries() {
+      try { localStorage.setItem(LS_ENTRIES, JSON.stringify(state.entries)); } catch (_) {}
+    }
+
+    function checkUrlHashImport() {
+      const hash = window.location.hash || "";
+      const m = hash.match(/juego=([A-Za-z0-9\-_]+)/);
+      if (!m) return;
+      try {
+        const arr = decodePayload(m[1]);
+        if (Array.isArray(arr) && arr.length) {
+          arr.forEach((item) => {
+            if (item && item.g && item.r && item.q && item.g !== item.r) {
+              const id = slug(item.g);
+              const prev = state.entries[id];
+              state.entries[id] = {
+                giver: item.g,
+                recipient: item.r,
+                riddle: String(item.q),
+                extraHint: String(item.h || ""),
+                packageCode: String(item.p || ""),
+                pin: String(item.k || ""),
+                revealed: prev ? Boolean(prev.revealed) : false,
+                attempts: prev ? (prev.attempts || 0) : 0,
+                wrongGuesses: prev ? (prev.wrongGuesses || []) : [],
+                updatedAt: item.t || Date.now()
+              };
+            }
+          });
+          saveEntries();
+          toast("¡Se cargaron las adivinanzas del link!", "ok");
+        }
+      } catch (err) {
+        console.error(err);
+        toast("El link no se pudo leer correctamente.", "err");
+      }
+    }
+
+    function getEntryForRecipient(recName) {
+      return Object.values(state.entries).find((e) => slug(e.recipient) === slug(recName)) || null;
+    }
+
+    // Navegación
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      $(`tab-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      const subs = {
+        regalos: "Elegí tu nombre, leé la adivinanza y descubrí quién te hizo el regalo.",
+        cargar: "Cargá tu adivinanza en secreto y compartí el código oculto por WhatsApp.",
+        recuerdos: "Nuestra línea de tiempo familiar organizada por año."
+      };
+      $("headerSub").textContent = subs[tab] || subs.regalos;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // Modales
+    function openModal(id) { $(id).classList.remove("hidden"); }
+    function closeModal(id) { $(id).classList.add("hidden"); }
+    document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.add("hidden"); });
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
+        closeCinema();
+      }
+    });
+
+    // =====================================================
+    // PESTAÑA 1: REGALOS
+    // =====================================================
+    function renderRegalos() {
+      const readyCount = NAMES.filter((n) => Boolean(getEntryForRecipient(n))).length;
+      $("regalosCounter").textContent = `${readyCount} / 6 regalos listos`;
+      $("regalosBar").style.width = `${(readyCount / 6) * 100}%`;
+      $("regalosDots").innerHTML = NAMES.map((_, i) => `<span class="dot ${i < readyCount ? "on" : ""}"></span>`).join("");
+
+      const grid = $("giftsGrid");
+      grid.innerHTML = NAMES.map((name) => {
+        const entry = getEntryForRecipient(name);
+        if (!entry) {
+          return `
+            <div class="gift-card card" style="opacity:0.78;">
+              <div class="gift-top">
+                <span class="badge">Esperando pista</span>
+                ${avatarHtml(name)}
+              </div>
+              <div>
+                <h3 class="gift-name">Para ${esc(name)}</h3>
+                <span class="gift-cta" style="color:var(--sage);">Cargar o pegar códigos →</span>
+              </div>
+            </div>
+          `;
+        }
+        if (entry.revealed) {
+          return `
+            <button type="button" data-gift="${esc(name)}" class="gift-card card-revealed">
+              <div class="gift-top">
+                <span class="badge badge-ok">¡Descubierto!</span>
+                ${avatarHtml(name)}
+              </div>
+              <div>
+                ${entry.packageCode ? `<span class="badge badge-gold" style="margin-bottom:4px;">Paquete ${esc(entry.packageCode)}</span>` : ""}
+                <h3 class="gift-name">Para ${esc(name)}</h3>
+                <span class="gift-cta">Ver resultado →</span>
+              </div>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" data-gift="${esc(name)}" class="gift-card card-ready shimmer">
+            <div class="gift-top">
+              <span class="badge badge-gold">Listo para adivinar</span>
+              ${avatarHtml(name)}
+            </div>
+            <div>
+              ${entry.packageCode ? `<span class="badge" style="margin-bottom:4px; color:var(--gold-light);">Paquete ${esc(entry.packageCode)}</span>` : ""}
+              <h3 class="gift-name">Para ${esc(name)}</h3>
+              <span class="gift-cta">Ver adivinanza →</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".gift-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          const name = el.dataset.gift;
+          if (!name) { switchTab("cargar"); return; }
+          openRiddleModal(name);
+        });
+      });
+    }
+
+    function openRiddleModal(recName) {
+      const entry = getEntryForRecipient(recName);
+      if (!entry) return;
+      state.activeRecipient = recName;
+
+      $("rmTitle").textContent = `Para ${recName}`;
+      $("rmRiddleText").textContent = entry.riddle;
+      $("rmFeedback").textContent = "";
+      $("rmRevealConfirm").classList.add("hidden");
+
+      if (entry.packageCode) {
+        $("rmPkgBadge").textContent = `Paquete ${entry.packageCode}`;
+        $("rmPkgBadge").classList.remove("hidden");
+      } else {
+        $("rmPkgBadge").classList.add("hidden");
+      }
+
+      if (entry.extraHint && entry.extraHint.trim()) {
+        $("rmHintWrap").classList.remove("hidden");
+        $("rmShowHintBtn").classList.remove("hidden");
+        $("rmHintText").classList.add("hidden");
+        $("rmHintText").textContent = entry.extraHint;
+      } else {
+        $("rmHintWrap").classList.add("hidden");
+      }
+
+      if (entry.revealed) {
+        $("rmGuessArea").classList.add("hidden");
+        $("rmResultArea").classList.remove("hidden");
+        $("rmResultAuthor").textContent = `¡Fue ${entry.giver}!`;
+        const att = entry.attempts || 1;
+        $("rmResultAttempts").textContent = att === 1 ? "Lo sacaste en el primer intento." : `Descubierto en ${att} intentos.`;
+      } else {
+        $("rmGuessArea").classList.remove("hidden");
+        $("rmResultArea").classList.add("hidden");
+        const wrong = entry.wrongGuesses || [];
+        const options = NAMES.filter((n) => n !== recName);
+        $("rmGuessBtns").innerHTML = options.map((n) =>
+          `<button type="button" class="guess-btn ${wrong.includes(n) ? "wrong" : ""}" data-guess="${esc(n)}">${esc(n)}</button>`
+        ).join("");
+        $("rmGuessBtns").querySelectorAll(".guess-btn:not(.wrong)").forEach((btn) => {
+          btn.addEventListener("click", () => handleGuess(entry, btn.dataset.guess, btn));
+        });
+      }
+
+      openModal("riddleModal");
+    }
+
+    function handleGuess(entry, guess, btnEl) {
+      entry.attempts = (entry.attempts || 0) + 1;
+      if (slug(guess) === slug(entry.giver)) {
+        entry.revealed = true;
+        saveEntries();
+        syncFirebaseEntry(entry);
+        $("rmResultEyebrow").textContent = "¡Acertaste!";
+        launchConfetti();
+        renderRegalos();
+        openRiddleModal(entry.recipient);
+      } else {
+        btnEl.classList.add("shake");
+        if (!Array.isArray(entry.wrongGuesses)) entry.wrongGuesses = [];
+        if (!entry.wrongGuesses.includes(guess)) entry.wrongGuesses.push(guess);
+        saveEntries();
+        syncFirebaseEntry(entry);
+        $("rmFeedback").style.color = "var(--danger)";
+        $("rmFeedback").textContent = WRONG_MSGS[Math.floor(Math.random() * WRONG_MSGS.length)];
+        setTimeout(() => btnEl.classList.add("wrong"), 360);
+      }
+    }
+
+    $("rmShowHintBtn").addEventListener("click", () => {
+      $("rmShowHintBtn").classList.add("hidden");
+      $("rmHintText").classList.remove("hidden");
+    });
+    $("rmRevealAskBtn").addEventListener("click", () => $("rmRevealConfirm").classList.remove("hidden"));
+    $("rmRevealNoBtn").addEventListener("click", () => $("rmRevealConfirm").classList.add("hidden"));
+    $("rmRevealYesBtn").addEventListener("click", () => {
+      const entry = getEntryForRecipient(state.activeRecipient);
+      if (!entry) return;
+      entry.revealed = true;
+      entry.attempts = Math.max(1, entry.attempts || 0);
+      saveEntries();
+      syncFirebaseEntry(entry);
+      $("rmResultEyebrow").textContent = "Secreto revelado";
+      renderRegalos();
+      openRiddleModal(entry.recipient);
+    });
+    $("rmRehideBtn").addEventListener("click", () => {
+      const entry = getEntryForRecipient(state.activeRecipient);
+      if (!entry) return;
+      entry.revealed = false;
+      entry.attempts = 0;
+      entry.wrongGuesses = [];
+      saveEntries();
+      syncFirebaseEntry(entry);
+      renderRegalos();
+      openRiddleModal(entry.recipient);
+    });
+
+    // =====================================================
+    // PESTAÑA 2: CARGAR
+    // =====================================================
+    function renderCargarCounters() {
+      const sent = NAMES.filter((n) => Boolean(state.entries[slug(n)])).length;
+      $("cargarCounter").textContent = `${sent} / 6 enviados`;
+      $("cargarBar").style.width = `${(sent / 6) * 100}%`;
+      $("cargarDots").innerHTML = NAMES.map((_, i) => `<span class="dot ${i < sent ? "on" : ""}"></span>`).join("");
+    }
+
+    function renderGiverGrid() {
+      $("giverGrid").innerHTML = NAMES.map((name) => {
+        const has = Boolean(state.entries[slug(name)]);
+        const active = state.formGiver === name;
+        return `
+          <button type="button" class="name-chip ${active ? "active" : ""}" data-giver="${esc(name)}">
+            ${avatarHtml(name)}
+            <span style="flex:1; text-align:left;">${esc(name)}</span>
+            ${has ? '<span style="color:var(--gold); font-size:12px;">✓</span>' : ""}
+          </button>
+        `;
+      }).join("");
+      $("giverGrid").querySelectorAll(".name-chip").forEach((b) => {
+        b.addEventListener("click", () => onSelectGiver(b.dataset.giver));
+      });
+    }
+
+    function onSelectGiver(name) {
+      const existing = state.entries[slug(name)];
+      if (existing && existing.pin) {
+        state.pendingPinGiver = name;
+        $("pinModalTitle").textContent = `Carga de ${name}`;
+        $("pinVerifyInput").value = "";
+        $("pinVerifyErr").textContent = "";
+        openModal("pinModal");
+        return;
+      }
+      loadGiverForm(name, existing || null);
+    }
+
+    function loadGiverForm(name, existing) {
+      state.formGiver = name;
+      $("formStepsWrap").style.opacity = "1";
+      $("formStepsWrap").style.pointerEvents = "auto";
+      $("editingBadge").classList.toggle("hidden", !existing);
+
+      if (existing) {
+        state.formRecipient = existing.recipient;
+        $("recTargetName").textContent = existing.recipient;
+        $("riddleInput").value = existing.riddle || "";
+        $("extraHintInput").value = existing.extraHint || "";
+        $("packageInput").value = existing.packageCode || "";
+        $("pinInput").value = existing.pin || "";
+      } else {
+        state.formRecipient = null;
+        $("recTargetName").textContent = "tu amigo invisible";
+        $("riddleInput").value = "";
+        $("extraHintInput").value = "";
+        $("packageInput").value = "";
+        $("pinInput").value = "";
+      }
+      renderGiverGrid();
+      renderRecipientGrid();
+      validateForm();
+    }
+
+    function renderRecipientGrid() {
+      if (!state.formGiver) { $("recipientGrid").innerHTML = ""; return; }
+      const others = NAMES.filter((n) => n !== state.formGiver);
+      $("recipientGrid").innerHTML = others.map((name) => {
+        const active = state.formRecipient === name;
+        return `
+          <button type="button" class="name-chip ${active ? "active" : ""}" data-rec="${esc(name)}">
+            ${avatarHtml(name)}
+            <span>${esc(name)}</span>
+          </button>
+        `;
+      }).join("");
+      $("recipientGrid").querySelectorAll(".name-chip").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.formRecipient = b.dataset.rec;
+          $("recTargetName").textContent = state.formRecipient;
+          renderRecipientGrid();
+          validateForm();
+        });
+      });
+
+      const clash = state.formRecipient && Object.values(state.entries).some(
+        (e) => slug(e.giver) !== slug(state.formGiver) && slug(e.recipient) === slug(state.formRecipient)
+      );
+      $("collisionWarn").classList.toggle("hidden", !clash);
+    }
+
+    function validateForm() {
+      const ok = Boolean(state.formGiver && state.formRecipient && $("riddleInput").value.trim().length >= 4);
+      $("saveRiddleBtn").disabled = !ok;
+    }
+
+    $("riddleInput").addEventListener("input", validateForm);
+    document.querySelectorAll(".inspo-chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        const ta = $("riddleInput");
+        ta.value = c.dataset.chip;
+        ta.focus();
+        validateForm();
+      });
+    });
+
+    $("pinVerifyBtn").addEventListener("click", () => {
+      const name = state.pendingPinGiver;
+      const existing = state.entries[slug(name)];
+      if (existing && existing.pin && $("pinVerifyInput").value.trim() !== existing.pin) {
+        $("pinVerifyErr").textContent = "PIN incorrecto. Probá de nuevo.";
+        return;
+      }
+      closeModal("pinModal");
+      loadGiverForm(name, existing);
+    });
+
+    $("saveRiddleBtn").addEventListener("click", () => {
+      const giver = state.formGiver;
+      const recipient = state.formRecipient;
+      if (!giver || !recipient || giver === recipient) return;
+      const prev = state.entries[slug(giver)];
+      const entry = {
+        giver,
+        recipient,
+        riddle: $("riddleInput").value.trim(),
+        extraHint: $("extraHintInput").value.trim(),
+        packageCode: $("packageInput").value.trim(),
+        pin: $("pinInput").value.replace(/\D/g, "").slice(0, 4),
+        revealed: prev ? Boolean(prev.revealed) : false,
+        attempts: prev ? (prev.attempts || 0) : 0,
+        wrongGuesses: prev ? (prev.wrongGuesses || []) : [],
+        updatedAt: Date.now()
+      };
+      state.entries[slug(giver)] = entry;
+      state.lastSavedGiver = giver;
+      saveEntries();
+      syncFirebaseEntry(entry);
+
+      const code = makeSecretCode(entry);
+      $("secretCodeOut").textContent = code;
+      $("savedTitle").textContent = `¡Listo, ${giver}!`;
+      $("cargarFormCard").classList.add("hidden");
+      $("savedCard").classList.remove("hidden");
+
+      renderRegalos();
+      renderCargarCounters();
+      renderGiverGrid();
+      toast("¡Adivinanza guardada! Ahora mandá tu código oculto.", "ok");
+    });
+
+    $("copyCodeBtn").addEventListener("click", async () => {
+      const ok = await copyText($("secretCodeOut").textContent.trim());
+      toast(ok ? "Código secreto copiado." : "No se pudo copiar.", ok ? "ok" : "err");
+    });
+    $("sendCodeWaBtn").addEventListener("click", () => {
+      const code = $("secretCodeOut").textContent.trim();
+      const text = `🎁 Mi código secreto para Amigo Invisible 2026 (no lo abras, solo pegalo en la app):\n\n${code}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+    $("editAgainBtn").addEventListener("click", () => {
+      $("savedCard").classList.add("hidden");
+      $("cargarFormCard").classList.remove("hidden");
+      if (state.lastSavedGiver) loadGiverForm(state.lastSavedGiver, state.entries[slug(state.lastSavedGiver)]);
+    });
+
+    // =====================================================
+    // PANEL ORGANIZADOR (Códigos FG26: + Link final)
+    // =====================================================
+    function renderOrgSenders() {
+      const hideNames = $("hideNamesToggle").checked;
+      const list = $("orgSendersList");
+      if (hideNames) {
+        const count = NAMES.filter((n) => Boolean(state.entries[slug(n)])).length;
+        list.innerHTML = `<span class="badge badge-gold">Modo misterio activo: ${count} / 6 pistas importadas</span>`;
+        return;
+      }
+      list.innerHTML = NAMES.map((n) => {
+        const ok = Boolean(state.entries[slug(n)]);
+        return `<span class="badge ${ok ? "badge-ok" : ""}">${esc(n)} ${ok ? "✓" : "·"}</span>`;
+      }).join("");
+    }
+
+    function openOrganizer() {
+      $("importStatusMsg").textContent = "";
+      $("finalLinkWrap").classList.add("hidden");
+      renderOrgSenders();
+      openModal("organizerModal");
+    }
+
+    $("openOrganizerBtn").addEventListener("click", openOrganizer);
+    $("hideNamesToggle").addEventListener("change", renderOrgSenders);
+
+    $("importCodesBtn").addEventListener("click", () => {
+      const raw = $("pasteCodesInput").value || "";
+      const matches = raw.match(/FG26:[A-Za-z0-9\-_+/=\s]+/gi) || [];
+      // Si el usuario pegó varios separados por espacios/saltos, cortar cada uno antes del siguiente FG26:
+      const tokens = [];
+      raw.split(/(?=FG26:)/i).forEach((chunk) => {
+        const m = chunk.match(/^FG26:[A-Za-z0-9\-_+/=\s]+/i);
+        if (m) tokens.push(m[0].replace(/[\s\r\n]+/g, ""));
+      });
+      const listToParse = tokens.length ? tokens : matches;
+      if (!listToParse.length) {
+        toast("No encontré ningún código que empiece con FG26:", "err");
+        return;
+      }
+      let added = 0;
+      listToParse.forEach((tok) => {
+        try {
+          const entry = parseSecretCode(tok);
+          state.entries[slug(entry.giver)] = entry;
+          syncFirebaseEntry(entry);
+          added++;
+        } catch (err) {
+          console.error("Código ignorado:", err);
+        }
+      });
+      saveEntries();
+      const total = NAMES.filter((n) => Boolean(state.entries[slug(n)])).length;
+      $("importStatusMsg").textContent = added > 0
+        ? `✅ ¡Importado${added > 1 ? "s" : ""} (${added})! Ahora hay ${total}/6 listos.`
+        : "No se pudo leer ningún código válido.";
+      $("pasteCodesInput").value = "";
+      renderOrgSenders();
+      renderRegalos();
+      renderCargarCounters();
+      renderGiverGrid();
+    });
+
+    $("generateLinkBtn").addEventListener("click", () => {
+      const all = Object.values(state.entries);
+      if (!all.length) {
+        toast("Primero cargá o importá al menos una pista.", "err");
+        return;
+      }
+      const compact = all.map((e) => ({
+        g: e.giver,
+        r: e.recipient,
+        q: e.riddle,
+        h: e.extraHint || "",
+        p: e.packageCode || "",
+        k: e.pin || "",
+        t: e.updatedAt || Date.now()
+      }));
+      const url = `${window.location.origin}${window.location.pathname}#juego=${encodePayload(compact)}`;
+      $("finalLinkOut").textContent = url;
+      $("finalLinkWrap").classList.remove("hidden");
+      toast("¡Link final listo para compartir!", "ok");
+    });
+
+    $("copyFinalLinkBtn").addEventListener("click", async () => {
+      const ok = await copyText($("finalLinkOut").textContent.trim());
+      toast(ok ? "Link final copiado." : "No se pudo copiar.", ok ? "ok" : "err");
+    });
+    $("shareFinalWaBtn").addEventListener("click", () => {
+      const link = $("finalLinkOut").textContent.trim();
+      const text = `🎄✨ *Flia Gómez · Amigo Invisible 2026*\n\nAbrí este link desde tu celular para ver tu adivinanza y descubrir quién te regaló:\n\n${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+
+    // =====================================================
+    // AJUSTES + FIREBASE OPCIONAL
+    // =====================================================
+    $("openSettingsBtn").addEventListener("click", () => {
+      $("wipeAllConfirm").classList.add("hidden");
+      openModal("settingsModal");
+    });
+    $("settingsOpenOrgBtn").addEventListener("click", () => {
+      closeModal("settingsModal");
+      openOrganizer();
+    });
+
+    $("loadDemoBtn").addEventListener("click", () => {
+      const demos = [
+        ["Darío", "Stella", "Siempre pregunto a qué hora salimos y reviso el auto dos veces antes de viajar.", "Me encanta manejar en la ruta.", "#1"],
+        ["Stella", "Clara", "Si hay una foto familiar linda, seguro fui yo la que insistió en sacarla.", "Siempre tengo algo rico listo.", "#2"],
+        ["Clara", "Francisco", "No me pidas madrugar un domingo si no hay un buen café o mate de por medio.", "Me encanta organizar salidas.", "#3"],
+        ["Francisco", "Cecilia", "Siempre llego con buena onda, chistes y ganas de alargar la sobremesa.", "Mi playlist nunca falla.", "#4"],
+        ["Cecilia", "Mateo", "Tengo el radar puesto para encontrar los mejores planes y regalos con detalle.", "Me encanta el mar.", "#5"],
+        ["Mateo", "Darío", "Me gusta armar cosas con la compu o el celu y hacer reír al grupo en las fotos.", "Soy el de la selfie.", "#6"]
+      ];
+      state.entries = {};
+      demos.forEach(([g, r, q, h, p]) => {
+        state.entries[slug(g)] = { giver: g, recipient: r, riddle: q, extraHint: h, packageCode: p, pin: "", revealed: false, attempts: 0, wrongGuesses: [], updatedAt: Date.now() };
+      });
+      saveEntries();
+      renderAll();
+      closeModal("settingsModal");
+      switchTab("regalos");
+      toast("Se cargó el ejemplo de prueba (6 pistas).", "ok");
+    });
+
+    $("resetRevealsBtn").addEventListener("click", () => {
+      Object.values(state.entries).forEach((e) => {
+        e.revealed = false;
+        e.attempts = 0;
+        e.wrongGuesses = [];
+        syncFirebaseEntry(e);
+      });
+      saveEntries();
+      renderRegalos();
+      closeModal("settingsModal");
+      toast("Todas las tarjetas volvieron a quedar ocultas.", "ok");
+    });
+
+    $("wipeAllAskBtn").addEventListener("click", () => $("wipeAllConfirm").classList.remove("hidden"));
+    $("wipeAllNoBtn").addEventListener("click", () => $("wipeAllConfirm").classList.add("hidden"));
+    $("wipeAllYesBtn").addEventListener("click", () => {
+      state.entries = {};
+      saveEntries();
+      if (window.location.hash) history.replaceState(null, "", window.location.pathname);
+      renderAll();
+      closeModal("settingsModal");
+      toast("Se borraron los datos locales.", "gold");
+    });
+
+    // Firebase opcional (carga dinámica solo si hay config)
+    async function initOptionalFirebase() {
+      let cfg = FIREBASE_CONFIG;
+      if (!cfg) {
+        try {
+          const saved = localStorage.getItem(LS_FB_CFG);
+          if (saved) cfg = JSON.parse(saved);
+        } catch (_) {}
+      }
+      if (!cfg || !cfg.projectId || !cfg.apiKey) {
+        state.fbActive = false;
+        $("modeDot").classList.remove("live");
+        $("modeLabel").textContent = "Modo Link / WhatsApp · Sin servidores";
+        return;
+      }
+      try {
+        $("firebaseCfgInput").value = JSON.stringify(cfg, null, 2);
+        const [{ initializeApp }, fs] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+        ]);
+        const app = initializeApp(cfg);
+        const db = fs.getFirestore(app);
+        state.fbDb = { db, fs };
+        state.fbActive = true;
+        $("modeDot").classList.add("live");
+        $("modeLabel").textContent = "Sincronización en vivo · Firebase";
+
+        fs.onSnapshot(fs.collection(db, "amigo_invisible_2026"), (snap) => {
+          const next = {};
+          snap.forEach((d) => { next[d.id] = d.data(); });
+          state.entries = next;
+          saveEntries();
+          renderAll();
+        });
+      } catch (err) {
+        console.error("Firebase opcional no pudo iniciar:", err);
+        state.fbActive = false;
+        $("modeDot").classList.remove("live");
+        $("modeLabel").textContent = "Modo Link / WhatsApp (sin conexión Firebase)";
+      }
+    }
+
+    function syncFirebaseEntry(entry) {
+      if (!state.fbActive || !state.fbDb) return;
+      const { db, fs } = state.fbDb;
+      fs.setDoc(fs.doc(db, "amigo_invisible_2026", slug(entry.giver)), entry).catch(console.error);
+    }
+
+    $("saveFirebaseBtn").addEventListener("click", () => {
+      try {
+        const cfg = JSON.parse($("firebaseCfgInput").value.trim());
+        localStorage.setItem(LS_FB_CFG, JSON.stringify(cfg));
+        toast("Configuración guardada. Conectando…", "ok");
+        initOptionalFirebase();
+      } catch (_) {
+        toast("El JSON de Firebase no es válido.", "err");
+      }
+    });
+    $("clearFirebaseBtn").addEventListener("click", () => {
+      localStorage.removeItem(LS_FB_CFG);
+      state.fbActive = false;
+      state.fbDb = null;
+      $("firebaseCfgInput").value = "";
+      $("modeDot").classList.remove("live");
+      $("modeLabel").textContent = "Modo Link / WhatsApp · Sin servidores";
+      toast("Volviste al Modo Link / WhatsApp.", "gold");
+    });
+
+    // =====================================================
+    // PESTAÑA 3: RECUERDOS (IndexedDB + EXIF puro JS)
+    // =====================================================
+    function openIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("Sin IndexedDB"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGetAll() {
+      const db = await openIdb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbPut(item) {
+      const db = await openIdb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function idbDel(id) {
+      const db = await openIdb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadPhotos() {
+      try {
+        const list = await idbGetAll();
+        if (!list.length) {
+          for (const m of DEFAULT_MEMORIES) await idbPut(m);
+          state.photos = [...DEFAULT_MEMORIES];
+        } else {
+          state.photos = list;
+        }
+      } catch (_) {
+        state.photos = [...DEFAULT_MEMORIES];
+      }
+      renderRecuerdos();
+    }
+
+    // Lector EXIF en JS puro (DateTimeOriginal 0x9003 / DateTime 0x0132)
+    function readExifYear(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const view = new DataView(e.target.result);
+            if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return resolve(null);
+            let offset = 2;
+            while (offset + 4 < view.byteLength) {
+              const marker = view.getUint16(offset, false);
+              offset += 2;
+              if (marker === 0xFFE1) {
+                const len = view.getUint16(offset, false);
+                const end = Math.min(offset + len, view.byteLength);
+                let txt = "";
+                for (let i = offset + 2; i < end; i++) {
+                  const c = view.getUint8(i);
+                  txt += (c >= 32 && c <= 126) ? String.fromCharCode(c) : " ";
+                }
+                const m = txt.match(/(19[89]\d|20[0-2]\d):[01]\d:[0-3]\d/);
+                if (m) return resolve(parseInt(m[1], 10));
+                break;
+              }
+              if ((marker & 0xFF00) !== 0xFF00) break;
+              offset += view.getUint16(offset, false);
+            }
+          } catch (_) {}
+          resolve(null);
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsArrayBuffer(file.slice(0, 131072));
+      });
+    }
+
+    function compressPhoto(file, maxSide = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width, height } = img;
+          if (Math.max(width, height) > maxSide) {
+            if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+            else { width = Math.round((width * maxSide) / height); height = maxSide; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+        img.src = url;
+      });
+    }
+
+    $("multiPhotoInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!files.length) return;
+      toast(`Procesando ${files.length} foto(s)…`);
+      for (const file of files) {
+        try {
+          const [exifYear, imageData] = await Promise.all([readExifYear(file), compressPhoto(file)]);
+          const year = exifYear || new Date(file.lastModified || Date.now()).getFullYear() || 2026;
+          const item = {
+            id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            year,
+            confirmed: Boolean(exifYear),
+            title: file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 38) || "Recuerdo familiar",
+            caption: exifYear ? `Año detectado automáticamente (${year}).` : "Tocá para editar el año o sumar una nota.",
+            imageData
+          };
+          state.photos.push(item);
+          await idbPut(item).catch(() => {});
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      renderRecuerdos();
+      toast("¡Fotos agregadas y ordenadas por año!", "ok");
+    });
+
+    $("singlePhotoInput").addEventListener("change", async (e) => {
+      const file = (e.target.files || [])[0];
+      const id = state.targetPhotoId;
+      e.target.value = "";
+      if (!file || !id) return;
+      try {
+        const imageData = await compressPhoto(file);
+        const p = state.photos.find((x) => x.id === id);
+        if (!p) return;
+        p.imageData = imageData;
+        await idbPut(p).catch(() => {});
+        renderRecuerdos();
+        if (state.editingPhotoId === id) openPhotoModal(id);
+        toast("¡Foto guardada!", "ok");
+      } catch (err) {
+        console.error(err);
+        toast("No se pudo procesar la foto.", "err");
+      }
+    });
+
+    function renderRecuerdos() {
+      const years = [...new Set(state.photos.map((p) => Number(p.year)))].sort((a, b) => b - a);
+      $("yearFilters").innerHTML = ["Todas", ...years].map((y) =>
+        `<button type="button" class="year-pill ${String(state.selectedYear) === String(y) ? "active" : ""}" data-y="${y}">${y}</button>`
+      ).join("");
+      $("yearFilters").querySelectorAll(".year-pill").forEach((b) => {
+        b.addEventListener("click", () => { state.selectedYear = b.dataset.y; renderRecuerdos(); });
+      });
+
+      const filtered = state.selectedYear === "Todas"
+        ? state.photos
+        : state.photos.filter((p) => String(p.year) === String(state.selectedYear));
+
+      const grouped = {};
+      filtered.forEach((p) => {
+        const y = Number(p.year) || 2026;
+        if (!grouped[y]) grouped[y] = [];
+        grouped[y].push(p);
+      });
+
+      const sortedYears = Object.keys(grouped).map(Number).sort((a, b) => b - a);
+      $("timelineRoot").innerHTML = sortedYears.map((y) => {
+        const cards = grouped[y].map((p) => {
+          if (p.imageData) {
+            return `
+              <article class="photo-card" data-photo="${esc(p.id)}">
+                <img src="${p.imageData}" alt="${esc(p.title)}" />
+                <div class="photo-meta">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <h4 class="serif" style="font-size:21px; margin:0; color:var(--ivory);">${esc(p.title)}</h4>
+                    <span class="badge badge-gold">${esc(p.year)}${p.confirmed ? " ✓" : ""}</span>
+                  </div>
+                  <p style="font-size:12px; color:var(--sage); margin:4px 0 0;">${esc(p.caption || "")}</p>
+                </div>
+              </article>
+            `;
+          }
+          return `
+            <article class="polaroid-empty">
+              <button type="button" data-photo="${esc(p.id)}" class="btn btn-ghost" style="position:absolute; top:12px; right:12px; min-height:30px; padding:2px 9px; font-size:11px;">✎</button>
+              <div style="margin-top:8px;">
+                <div style="font-size:24px; opacity:0.85;">📷</div>
+                <p class="serif gold-text" style="font-style:italic; font-size:38px; line-height:1; margin:4px 0;">${esc(p.year)}</p>
+                <h4 class="serif" style="font-size:22px; margin:4px 0; color:var(--ivory);">${esc(p.title)}</h4>
+                <p style="font-size:12px; color:var(--sage); margin:0;">${esc(p.caption || "Subí esta foto")}</p>
+              </div>
+              <button type="button" class="btn btn-gold w-full" data-up="${esc(p.id)}" style="margin-top:14px;">Subí esta foto</button>
+            </article>
+          `;
+        }).join("");
+        return `
+          <section>
+            <div class="year-heading"><h3 class="gold-text">${y}</h3><span></span></div>
+            <div class="photos-grid">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      $("timelineRoot").querySelectorAll("[data-photo]").forEach((el) => {
+        el.addEventListener("click", () => openPhotoModal(el.dataset.photo));
+      });
+      $("timelineRoot").querySelectorAll("[data-up]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.targetPhotoId = btn.dataset.up;
+          $("singlePhotoInput").click();
+        });
+      });
+
+      if (state.compareOpen) renderCompare();
+    }
+
+    function openPhotoModal(id) {
+      const p = state.photos.find((x) => x.id === id);
+      if (!p) return;
+      state.editingPhotoId = id;
+      if (p.imageData) {
+        $("pmImg").src = p.imageData;
+        $("pmImg").classList.remove("hidden");
+        $("pmEmpty").classList.add("hidden");
+      } else {
+        $("pmImg").classList.add("hidden");
+        $("pmEmpty").classList.remove("hidden");
+        $("pmEmptyYear").textContent = p.year;
+      }
+      $("pmYear").value = p.year;
+      $("pmTitle").value = p.title;
+      $("pmCaption").value = p.caption || "";
+      openModal("photoModal");
+    }
+
+    $("pmUploadBtn").addEventListener("click", () => {
+      state.targetPhotoId = state.editingPhotoId;
+      $("singlePhotoInput").click();
+    });
+    $("pmSaveBtn").addEventListener("click", async () => {
+      const p = state.photos.find((x) => x.id === state.editingPhotoId);
+      if (!p) return;
+      p.year = parseInt($("pmYear").value, 10) || 2026;
+      p.confirmed = true;
+      p.title = $("pmTitle").value.trim() || "Recuerdo familiar";
+      p.caption = $("pmCaption").value.trim();
+      await idbPut(p).catch(() => {});
+      closeModal("photoModal");
+      renderRecuerdos();
+      toast("Recuerdo actualizado.", "ok");
+    });
+    $("pmDeleteBtn").addEventListener("click", async () => {
+      const id = state.editingPhotoId;
+      state.photos = state.photos.filter((x) => x.id !== id);
+      await idbDel(id).catch(() => {});
+      closeModal("photoModal");
+      renderRecuerdos();
+      toast("Recuerdo eliminado.", "gold");
+    });
+
+    // Comparador Antes y Ahora
+    $("toggleCompareBtn").addEventListener("click", () => {
+      state.compareOpen = !state.compareOpen;
+      $("comparePanel").classList.toggle("hidden", !state.compareOpen);
+      if (state.compareOpen) renderCompare();
+    });
+    $("closeCompareBtn").addEventListener("click", () => {
+      state.compareOpen = false;
+      $("comparePanel").classList.add("hidden");
+    });
+
+    function renderCompare() {
+      const imgs = state.photos.filter((p) => Boolean(p.imageData)).sort((a, b) => Number(a.year) - Number(b.year));
+      if (imgs.length < 2) {
+        $("compareBody").innerHTML = `<p style="font-size:13px; color:var(--sage); text-align:center; padding:16px 0;">Subí al menos 2 fotos reales para comparar el Antes y Ahora.</p>`;
+        return;
+      }
+      if (!state.cmpLeft || !imgs.some((x) => x.id === state.cmpLeft)) state.cmpLeft = imgs[0].id;
+      if (!state.cmpRight || !imgs.some((x) => x.id === state.cmpRight)) state.cmpRight = imgs[imgs.length - 1].id;
+      const L = imgs.find((x) => x.id === state.cmpLeft);
+      const R = imgs.find((x) => x.id === state.cmpRight);
+      const opts = (sel) => imgs.map((p) => `<option value="${esc(p.id)}" ${p.id === sel ? "selected" : ""}>${esc(p.year)} · ${esc(p.title)}</option>`).join("");
+
+      $("compareBody").innerHTML = `
+        <div class="grid-2" style="margin-bottom:10px;">
+          <select id="baLeft" class="select">${opts(L.id)}</select>
+          <select id="baRight" class="select">${opts(R.id)}</select>
+        </div>
+        <div id="baStage" class="ba-stage">
+          <img src="${R.imageData}" alt="${esc(R.title)}" />
+          <div id="baClip" class="ba-clip"><img id="baLeftImg" src="${L.imageData}" alt="${esc(L.title)}" style="max-width:none;" /></div>
+          <div id="baHandle" class="ba-handle"><div class="ba-knob">↔</div></div>
+          <span class="badge badge-gold" style="position:absolute; bottom:10px; left:10px;">${esc(L.year)}</span>
+          <span class="badge badge-gold" style="position:absolute; bottom:10px; right:10px;">${esc(R.year)}</span>
+        </div>
+      `;
+      $("baLeft").addEventListener("change", (e) => { state.cmpLeft = e.target.value; renderCompare(); });
+      $("baRight").addEventListener("change", (e) => { state.cmpRight = e.target.value; renderCompare(); });
+
+      const stage = $("baStage");
+      const leftImg = $("baLeftImg");
+      const syncW = () => { leftImg.style.width = `${stage.offsetWidth}px`; };
+      syncW();
+      window.addEventListener("resize", syncW, { passive: true });
+
+      let drag = false;
+      const move = (x) => {
+        const rect = stage.getBoundingClientRect();
+        const pct = Math.max(4, Math.min(96, ((x - rect.left) / rect.width) * 100));
+        $("baClip").style.width = `${pct}%`;
+        $("baHandle").style.left = `${pct}%`;
+      };
+      stage.addEventListener("pointerdown", (e) => { drag = true; move(e.clientX); });
+      window.addEventListener("pointermove", (e) => { if (drag) move(e.clientX); });
+      window.addEventListener("pointerup", () => { drag = false; });
+    }
+
+    // Modo Cine
+    function renderCinema() {
+      const p = state.cinemaList[state.cinemaIdx];
+      if (!p) return;
+      const img = $("cinemaImg");
+      img.classList.remove("ken-burns");
+      void img.offsetWidth;
+      img.src = p.imageData;
+      img.classList.add("ken-burns");
+      $("cinemaYear").textContent = p.year;
+      $("cinemaTitle").textContent = p.title;
+      $("cinemaCaption").textContent = p.caption || "";
+      $("cinemaCount").textContent = `${state.cinemaIdx + 1} / ${state.cinemaList.length}`;
+      $("cinemaBar").style.width = `${((state.cinemaIdx + 1) / state.cinemaList.length) * 100}%`;
+    }
+    function scheduleCinema() {
+      clearInterval(state.cinemaTimer);
+      if (!state.cinemaPlaying) return;
+      state.cinemaTimer = setInterval(() => {
+        state.cinemaIdx = (state.cinemaIdx + 1) % state.cinemaList.length;
+        renderCinema();
+      }, 6000);
+    }
+    function closeCinema() {
+      clearInterval(state.cinemaTimer);
+      $("cinemaModal").classList.add("hidden");
+    }
+    $("openCinemaBtn").addEventListener("click", () => {
+      const list = state.photos.filter((p) => Boolean(p.imageData)).sort((a, b) => Number(a.year) - Number(b.year));
+      if (!list.length) { toast("Sumá al menos una foto para abrir el Modo Cine."); return; }
+      state.cinemaList = list;
+      state.cinemaIdx = 0;
+      state.cinemaPlaying = true;
+      $("cinemaPlayBtn").textContent = "Pausar";
+      $("cinemaModal").classList.remove("hidden");
+      renderCinema();
+      scheduleCinema();
+    });
+    $("cinemaCloseBtn").addEventListener("click", closeCinema);
+    $("cinemaPlayBtn").addEventListener("click", () => {
+      state.cinemaPlaying = !state.cinemaPlaying;
+      $("cinemaPlayBtn").textContent = state.cinemaPlaying ? "Pausar" : "Reanudar";
+      scheduleCinema();
+    });
+    $("cinemaPrevBtn").addEventListener("click", () => {
+      state.cinemaIdx = (state.cinemaIdx - 1 + state.cinemaList.length) % state.cinemaList.length;
+      renderCinema();
+      scheduleCinema();
+    });
+    $("cinemaNextBtn").addEventListener("click", () => {
+      state.cinemaIdx = (state.cinemaIdx + 1) % state.cinemaList.length;
+      renderCinema();
+      scheduleCinema();
+    });
+
+    // Confeti dorado
+    function launchConfetti() {
+      const canvas = $("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = window.innerWidth;
+      const h = canvas.height = window.innerHeight;
+      const colors = ["#f0d797", "#d9b86c", "#f8f5ec", "#a8863d", "#9ab0a7"];
+      const parts = Array.from({ length: 85 }, () => ({
+        x: w / 2 + (Math.random() - 0.5) * 140,
+        y: h * 0.4,
+        vx: (Math.random() - 0.5) * 12,
+        vy: Math.random() * -11 - 4,
+        s: Math.random() * 7 + 4,
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.25,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frame = 0;
+      (function tick() {
+        ctx.clearRect(0, 0, w, h);
+        parts.forEach((p) => {
+          p.vy += 0.28; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+        });
+        if (++frame < 120) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, w, h);
+      })();
+    }
+
+    function renderAll() {
+      renderRegalos();
+      renderCargarCounters();
+      renderGiverGrid();
+    }
+
+    // Inicio
+    window.addEventListener("load", () => {
+      loadEntries();
+      checkUrlHashImport();
+      renderAll();
+      loadPhotos();
+      initOptionalFirebase();
+    });
+  </script>
+</body>
+</html>
